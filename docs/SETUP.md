@@ -1,5 +1,7 @@
 # セットアップマニュアル
 
+> English version: [SETUP.en.md](SETUP.en.md)
+
 初めて導入する人が、**導入 → 起動 → 疎通確認**まで進むための手順です。ツールの使い方は [USAGE.md](USAGE.md)。
 
 > 開発・検証用です。日常の GIS 業務で使う QGIS に常駐させる道具ではありません。検証のときだけ、開発・検証用の QGIS・プロファイルに入れて使います（[SECURITY.md](../SECURITY.md)）。
