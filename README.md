@@ -5,7 +5,7 @@ QGIS プラグイン開発者向けの**開発・検証用**ツール。AI ク�
 - QGIS 側: 開発用プラグイン `qgis_dev_probe`（localhost のみで待受。**既定は停止**）
 - AI 側: stdio の MCP サーバー `qgis-dev-probe-mcp`
 
-> **ステータス: 0.1.6 リリース準備中（未公開）。** 0.1.5 は公式プラグインリポジトリで公開済み（2026-11-21 提出、承認・公開は 2026-11-26 に確認）。Windows 11 + QGIS 3.44.13 で、Claude Desktop・Claude Code・Codex（デスクトップ）の接続、GUI の観察・操作、スクリーンショット、Processing 実行、プラグイン再読込、コード実行の許可ゲートまで実機で確認済みです。他の QGIS バージョン・macOS は未確認です。確認項目は [docs/VERIFY.md](docs/VERIFY.md)。
+> **ステータス: 0.1.6 は公式プラグインリポジトリで公開済み（2026-11-26 提出、承認は 2026-12-02 に確認）。** Windows 11 + QGIS 3.44.13 で、Claude Desktop・Claude Code・Codex（デスクトップ）の接続、GUI の観察・操作、スクリーンショット、Processing 実行、プラグイン再読込、コード実行の許可ゲートまで実機で確認済みです。他の QGIS バージョン・macOS は未確認です。確認項目は [docs/VERIFY.md](docs/VERIFY.md)。
 
 English summary: [English](#english).
 
@@ -16,7 +16,7 @@ English summary: [English](#english).
 - QGIS side: the `qgis_dev_probe` plugin (listens on localhost only, **stopped by default**)
 - AI side: a stdio MCP server, `qgis-dev-probe-mcp`
 
-> **Status: 0.1.6 release candidate (not yet published).** Version 0.1.5 is published on the QGIS plugin repository (submitted on 2026-11-21; approval and publication confirmed on 2026-11-26). Verified on Windows 11 + QGIS 3.44.13 with Claude Desktop, Claude Code, and Codex (desktop): connection, GUI inspection and operation, screenshots, Processing runs, plugin reload, and the permission gates for code execution. Other QGIS versions and macOS are untested. See [docs/VERIFY.md](docs/VERIFY.md).
+> **Status: 0.1.6 is published on the QGIS plugin repository (submitted on 2026-11-26; approval confirmed on 2026-12-02).** Verified on Windows 11 + QGIS 3.44.13 with Claude Desktop, Claude Code, and Codex (desktop): connection, GUI inspection and operation, screenshots, Processing runs, plugin reload, and the permission gates for code execution. Other QGIS versions and macOS are untested. See [docs/VERIFY.md](docs/VERIFY.md).
 
 ### What it does
 
@@ -33,15 +33,15 @@ A typical check — open a dialog, inspect its widgets, take a screenshot, close
 
 - QGIS 3.44 (`qgisMinimumVersion` is 3.44). Other versions are untested.
 - MCP side: Python 3.10+, `mcp>=2.3,<3` (not compatible with the v1 `FastMCP` line).
-- A client that can launch a local stdio MCP server. Browser and smartphone clients cannot use this bridge (they only accept remote HTTPS connectors, and the bridge is localhost-only by design). Which client forms work is summarized at the top of [docs/CLIENTS.md](docs/CLIENTS.md).
+- A client that can launch a local stdio MCP server. Browser and smartphone clients cannot use this bridge (they only accept remote HTTPS connectors, and the bridge is localhost-only by design). Which client forms work is summarized at the top of [docs/CLIENTS.en.md](docs/CLIENTS.en.md).
 
 ### Setup (short version)
 
 1. Install the plugin from the QGIS plugin repository (Plugins → Manage and Install Plugins → search "QGIS Dev Probe"), or build the ZIP with `python scripts/package_plugin.py` and install from ZIP.
 2. Install the MCP server in a clone of this repository: `python -m venv .venv`, then `pip install -e .`
-3. Register the server in your client (see [docs/CLIENTS.md](docs/CLIENTS.md)), start QGIS, open "Plugins → QGIS Dev Probe" and press "Start server". Use `interactive` mode only when needed.
+3. Register the server in your client (see [docs/CLIENTS.en.md](docs/CLIENTS.en.md)), start QGIS, open "Plugins → QGIS Dev Probe" and press "Start server". Use `interactive` mode only when needed.
 
-Full instructions and troubleshooting: [docs/SETUP.md](docs/SETUP.md) (in Japanese). Usage: [docs/USAGE.md](docs/USAGE.md) (in Japanese).
+Full instructions and troubleshooting: [docs/SETUP.en.md](docs/SETUP.en.md). Usage: [docs/USAGE.en.md](docs/USAGE.en.md).
 
 ### Safety design (summary)
 
@@ -49,7 +49,7 @@ Full instructions and troubleshooting: [docs/SETUP.md](docs/SETUP.md) (in Japane
 - Stopped and `readonly` by default. The `execute_code` opt-in is never persisted and resets when QGIS restarts.
 - Screenshot output paths are fixed; callers cannot choose them.
 - This plugin contains two intentional `exec()` uses (the session-gated `execute_code` tool and local recipe loading), which are core to its purpose.
-- **For development and verification.** Not a plugin to keep installed in the QGIS you use for everyday GIS work; install it in a development / verification QGIS when you verify a plugin. Threat model: [SECURITY.md](SECURITY.md).
+- **For development and verification.** Not a plugin to keep installed in the QGIS you use for everyday GIS work; install it in a development / verification QGIS when you verify a plugin. Threat model: [SECURITY.en.md](SECURITY.en.md).
 
 ### License
 

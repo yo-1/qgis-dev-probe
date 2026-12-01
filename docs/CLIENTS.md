@@ -1,5 +1,7 @@
 # クライアント設定
 
+> English version: [CLIENTS.en.md](CLIENTS.en.md)
+
 共通: MCP サーバーは `python -m qgis_dev_probe_mcp.server`（`pip install -e .` 後は `qgis-dev-probe-mcp` でも可）。
 接続先は `endpoint.json` から自動取得するため、**クライアント設定にトークンは不要**。QGIS を同じ OS ユーザーで動かすこと（別ホームなら `QGIS_DEV_PROBE_HOME` を両方に設定）。
 
